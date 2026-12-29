@@ -18,8 +18,11 @@ Antes de arrancar, pide al usuario que tenga listo:
 4. Una carpeta privada local fuera de OneDrive/Dropbox/Git (ej. `C:\Users\<usuario>\.secrets` o `~/.secrets`).
 
 **¿Cómo ejecutar esta skill con un agente de IA?**
-- **Si el agente tiene *computer use* / navegador:** puede hacer los clics de configuración en Google Cloud Console siguiendo los Pasos 1–4, pero **debe pausar y pedir al usuario** cada vez que toque iniciar sesión, pasar 2FA, aceptar términos, elegir la cuenta correcta o pulsar **"Permitir"** en la pantalla OAuth. Luego el agente ejecuta los scripts Python en local (Pasos 5 y 8).
-- **Si el agente no tiene *computer use*:** guía al usuario clic por clic en los Pasos 1–4 y 6, y ejecuta directamente los 2 scripts Python en local (Pasos 5 y 8) cuando el usuario confirme que ya movió el JSON descargado.
+- **Si el agente tiene *computer use* / navegador:** abre Google Cloud Console y **verifica primero la sesión**:
+  - Si **no hay sesión abierta**, **hace una pausa** y le pide al usuario que inicie sesión (usuario, contraseña y 2FA) y avise cuando esté dentro.
+  - Si **ya hay una sesión iniciada**, antes de crear nada **pregunta para confirmar**: *"Por si acaso, ¿esta cuenta es la misma donde va a ir el Drive de destino (o la cuenta operativa con acceso de Gestor de contenido)?"* — así evita configurar el proyecto en una cuenta personal o equivocada.
+  - Durante el proceso puede hacer los clics de los Pasos 1–4, **pausando siempre** ante aceptación de términos, elección de cuenta o el botón **"Permitir"** de OAuth. Luego ejecuta los scripts Python en local (Pasos 5 y 8).
+- **Si el agente no tiene *computer use*:** pide al usuario confirmar la cuenta correcta (*"por si acaso, asegúrate de estar en la cuenta donde irá el Drive"*), lo guía clic por clic en los Pasos 1–4 y 6, y ejecuta directamente los 2 scripts Python en local (Pasos 5 y 8) cuando el usuario confirme que ya movió el JSON descargado.
 
 ## Reglas de seguridad (obligatorias)
 
